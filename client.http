@@ -1,0 +1,87 @@
+@baseUrl = http://localhost:3333
+
+@authToken = {{authenticate.response.body.access_token}}
+
+@taskId = {{create_task.response.body.id}}
+
+
+# @name create_account
+POST {{baseUrl}}/accounts
+Content-Type: application/json
+
+{
+  "name": "teste",
+  "email": "newEmail1@gmail.com",
+  "password": "123987"
+}
+
+
+###
+
+# @name authenticate
+POST {{baseUrl}}/sessions
+Content-Type: application/json
+
+{
+  "email": "newEmail1@gmail.com",
+  "password": "123987"
+}
+
+###
+# @name create_categories
+POST {{baseUrl}}/categories
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "name": "Casa",
+  "image_url": "https://example.com/categoria.png"
+}
+
+
+###
+
+# @name create_task
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "title": "Planejar projeto",
+  "description": "Escrever como será a estrutura de todo o projeto",
+  "status": "PENDING",
+  "due_date": "2025-08-20T18:00:00.000Z",
+  "category_id": "f3f0174d-0923-437b-bc68-385d0f162407",
+  "image_url": "https://example.com/imagem-tarefa.png",
+  "priority": "HIGH"
+}
+
+###
+
+# @name fetch_task
+GET {{baseUrl}}/tasks
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+###
+# @name edit_task
+PUT {{baseUrl}}/tasks/{{taskId}}
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "title": "Planejar projeto atualizado",
+  "description": "Atualizei a descrição da task",
+  "status": "IN_PROGRESS",
+  "due_date": "2025-08-21T12:00:00.000Z",
+  "category_id": "f3f0174d-0923-437b-bc68-385d0f162407",
+  "image_url": "https://example.com/imagem-tarefa-atualizada.png",
+  "priority": "MEDIUM"
+}
+
+###
+# @name delete_task
+DELETE {{baseUrl}}/tasks/{{taskId}}
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
